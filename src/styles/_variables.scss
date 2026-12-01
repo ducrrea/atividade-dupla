@@ -1,0 +1,52 @@
+// Paleta "Pequeno Bistrô Sabor Local"
+$color-bg: #faf7f2;
+$color-surface: #ffffff;
+$color-surface-alt: #f4eee6;
+$color-border: #e5dbce;
+$color-border-strong: #d0c2b0;
+
+$color-text: #241c18;
+$color-text-muted: #6b5e54;
+$color-text-light: #8c7d70;
+
+$color-primary: #8b2635;
+$color-primary-hover: #701c28;
+$color-primary-soft: #f9eaec;
+
+$color-accent: #c86d2d;
+$color-accent-soft: #fdf0e6;
+
+$color-success: #256d3d;
+$color-success-soft: #e6f5eb;
+
+$color-warning: #9a5b13;
+$color-warning-soft: #fef3dc;
+
+$color-info: #1d4ed8;
+$color-info-soft: #e8f0fe;
+
+$color-danger: #b91c1c;
+$color-danger-soft: #fee2e2;
+
+// Tipografia
+$font-sans: var(--font-sans), "Segoe UI", system-ui, -apple-system, sans-serif;
+$font-serif: var(--font-serif), Georgia, serif;
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+// Espaçamentos e raios
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-xl: 18px;
+$radius-pill: 9999px;
+
+// Sombras
+$shadow-sm: 0 1px 3px rgba(36, 28, 24, 0.06);
+$shadow-md: 0 6px 18px rgba(36, 28, 24, 0.08);
+$shadow-lg: 0 14px 32px rgba(36, 28, 24, 0.12);
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

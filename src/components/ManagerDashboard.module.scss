@@ -1,0 +1,76 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.content { display: grid; gap: 1.4rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.metric, .panel, .formPanel {
+  @include card(1.25rem);
+}
+.metric { display: grid; grid-template-columns: 42px 1fr; align-items: center; column-gap: 0.8rem; }
+.metricIcon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: $radius-md; background: $color-primary-soft; color: $color-primary; grid-row: span 3; }
+.metricLabel { color: $color-text-muted; font-size: 0.82rem; font-weight: 600; }
+.metric strong { font-family: $font-serif; font-size: 1.55rem; }
+.metric small { color: $color-text-light; font-size: 0.76rem; }
+.overviewGrid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1rem; }
+.panelHeading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.panelHeading h2, .sectionHeading h2 { font-family: $font-serif; font-size: 1.3rem; }
+.panelHeading p { margin-top: 0.2rem; color: $color-text-muted; font-size: 0.82rem; }
+.statusList { display: grid; gap: 0.75rem; }
+.statusRow { display: grid; grid-template-columns: auto 30px 1fr; align-items: center; gap: 0.7rem; }
+.statusRow strong { text-align: right; font-size: 1.1rem; }
+.statusRow > span:last-child { color: $color-text-muted; font-size: 0.84rem; }
+.topItems { list-style: none; display: grid; }
+.topItems li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; align-items: center; gap: 0.6rem; padding: 0.62rem 0; border-top: 1px solid $color-border; font-size: 0.81rem; }
+.topItems li:first-child { border-top: 0; }
+.rank { color: $color-primary; font-family: $font-mono; font-weight: 700; }
+.topItemName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.topItemQuantity { color: $color-text-light; white-space: nowrap; }
+.emptyHint { color: $color-text-light; font-size: 0.88rem; padding: 0.8rem 0; }
+.menuSection { padding-top: 0.3rem; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 0.9rem; }
+.sectionEyebrow { color: $color-primary; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.itemCount { color: $color-text-muted; font-size: 0.82rem; }
+.menuGrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr); gap: 1rem; align-items: start; }
+.menuList { display: grid; gap: 0.65rem; }
+.menuItem { @include card(1rem); display: flex; justify-content: space-between; gap: 1rem; }
+.menuItemInfo { min-width: 0; }
+.availability { display: inline-flex; padding: 0.18rem 0.52rem; border-radius: $radius-pill; font-size: 0.68rem; font-weight: 800; }
+.available { color: $color-success; background: $color-success-soft; }
+.unavailable { color: $color-text-muted; background: $color-surface-alt; }
+.menuItem h3 { margin-top: 0.35rem; font-size: 0.98rem; }
+.menuItemInfo p { margin: 0.22rem 0 0.48rem; color: $color-text-muted; font-size: 0.8rem; }
+.menuItemInfo > strong { color: $color-primary; font-size: 0.91rem; }
+.itemActions { display: flex; align-items: flex-start; gap: 0.35rem; flex-shrink: 0; }
+.secondaryButton { @include button-variant($color-surface-alt, $color-text, $color-border, $color-border); padding: 0.42rem 0.58rem; font-size: 0.75rem; }
+.iconButton { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid $color-border; border-radius: $radius-sm; background: $color-surface; color: $color-text-muted; cursor: pointer; &:hover { background: $color-surface-alt; } }
+.deleteButton:hover { color: $color-danger; border-color: $color-danger; background: $color-danger-soft; }
+.formPanel { display: grid; gap: 0.55rem; }
+.formHeading { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.55rem; }
+.formIcon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: $radius-md; color: $color-primary; background: $color-primary-soft; }
+.formHeading h3 { font-family: $font-serif; font-size: 1.1rem; }
+.formHeading p { margin-top: 0.1rem; color: $color-text-muted; font-size: 0.75rem; }
+.closeEdit { margin-left: auto; border: 0; background: transparent; color: $color-text-muted; cursor: pointer; }
+.formPanel label { margin-top: 0.3rem; font-size: 0.79rem; font-weight: 700; }
+.formPanel label span { color: $color-text-light; font-weight: 400; }
+.formPanel input, .formPanel select, .formPanel textarea { width: 100%; padding: 0.63rem 0.7rem; border: 1px solid $color-border-strong; border-radius: $radius-sm; background: $color-surface; color: $color-text; font: inherit; font-size: 0.86rem; &:focus { @include focus-ring; } }
+.formPanel textarea { resize: vertical; }
+.formRow { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 0.65rem; }
+.formRow > div { display: grid; gap: 0.55rem; }
+.primaryButton { @include button-variant($color-primary, white, $color-primary-hover); min-height: 42px; margin-top: 0.45rem; }
+.alertError, .alertSuccess { padding: 0.75rem 0.9rem; border-radius: $radius-md; font-size: 0.86rem; }
+.alertError { color: $color-danger; background: $color-danger-soft; }
+.alertSuccess { color: $color-success; background: $color-success-soft; }
+
+@media (max-width: 920px) {
+  .menuGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .metrics { grid-template-columns: 1fr; }
+  .overviewGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .menuItem { flex-direction: column; }
+  .itemActions { justify-content: flex-end; }
+  .topItems li { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .topItems li strong { grid-column: 2 / -1; }
+}

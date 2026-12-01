@@ -1,0 +1,23 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.recebido {
+  @include status-pill($color-warning-soft, $color-warning);
+}
+
+.emPreparo {
+  @include status-pill($color-info-soft, $color-info);
+}
+
+.entregue {
+  @include status-pill($color-success-soft, $color-success);
+}
+
+.contaFechada {
+  @include status-pill($color-surface-alt, $color-text-muted);
+  border: 1px solid $color-border-strong;
+}
+
+.contaAberta {
+  @include status-pill($color-accent-soft, $color-accent);
+}

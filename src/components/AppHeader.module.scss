@@ -1,0 +1,127 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  box-shadow: $shadow-sm;
+}
+
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brandMark {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-md;
+  background-color: $color-primary;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brandTitle {
+  font-family: $font-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.brandSub {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: $radius-md;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background-color: $color-surface-alt;
+    color: $color-text;
+  }
+}
+
+.navLinkActive {
+  background-color: $color-primary-soft;
+  color: $color-primary;
+
+  &:hover {
+    background-color: $color-primary-soft;
+    color: $color-primary;
+  }
+}
+
+.userArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+
+  @media (max-width: $bp-sm) {
+    display: none;
+  }
+}
+
+.userName {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.userRole {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-primary;
+}
+
+.logoutBtn {
+  @include button-variant(
+    $color-surface-alt,
+    $color-text,
+    $color-border,
+    $color-border
+  );
+  padding: 0.48rem 0.85rem;
+  font-size: 0.84rem;
+}

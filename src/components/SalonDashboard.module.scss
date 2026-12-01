@@ -1,0 +1,71 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.content { display: grid; gap: 2rem; }
+.newOrder, .tableCard { @include card(1.25rem); }
+.sectionHeading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem; }
+.sectionIcon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: $radius-md; color: $color-primary; background: $color-primary-soft; }
+.eyebrow { color: $color-primary; font-size: 0.71rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.sectionHeading h2, .openHeading h2 { margin-top: 0.1rem; font-family: $font-serif; font-size: 1.35rem; }
+.orderControls { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0.9rem; margin-bottom: 1rem; }
+.orderControls label { display: grid; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; }
+.orderControls small { color: $color-text-light; font-weight: 400; }
+.orderControls input, .addItemRow select { width: 100%; min-height: 42px; padding: 0.6rem 0.7rem; border: 1px solid $color-border-strong; border-radius: $radius-sm; background: $color-surface; color: $color-text; font: inherit; font-size: 0.85rem; &:focus { @include focus-ring; } }
+.menuChoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.menuChoice { display: flex; justify-content: space-between; align-items: center; gap: 0.7rem; padding: 0.8rem; border: 1px solid $color-border; border-radius: $radius-md; background: $color-bg; }
+.menuChoice > div:first-child { min-width: 0; }
+.menuChoice span:first-child { color: $color-text-light; font-size: 0.68rem; }
+.menuChoice h3 { margin: 0.15rem 0; font-size: 0.84rem; }
+.menuChoice strong { color: $color-primary; font-size: 0.8rem; }
+.quantityControl { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+.quantityControl button, .addItemRow button { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid $color-border; border-radius: $radius-sm; background: $color-surface; color: $color-text; cursor: pointer; &:hover:not(:disabled) { border-color: $color-primary; color: $color-primary; } &:disabled { opacity: 0.45; cursor: not-allowed; } }
+.quantityControl span { width: 1.2rem; text-align: center; font-size: 0.82rem; font-weight: 700; }
+.submitBar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid $color-border; }
+.submitBar p { display: flex; flex-direction: column; color: $color-text-light; font-size: 0.76rem; }
+.submitBar p strong { color: $color-text; font-family: $font-serif; font-size: 1.25rem; }
+.primaryButton { @include button-variant($color-primary, white, $color-primary-hover); min-height: 42px; }
+.openHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+.openHeading h2 span { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin-left: 0.25rem; padding: 0 0.35rem; border-radius: $radius-pill; background: $color-primary-soft; color: $color-primary; font: 700 0.75rem $font-sans; vertical-align: 0.15rem; }
+.serviceFee { display: flex; align-items: center; gap: 0.45rem; color: $color-text-muted; font-size: 0.78rem; }
+.serviceFee input { accent-color: $color-primary; }
+.tableGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; align-items: start; }
+.tableCard { padding: 0; overflow: hidden; }
+.tableHeading { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1rem; background: $color-surface-alt; }
+.tableHeading > div { display: flex; align-items: baseline; gap: 0.45rem; }
+.tableHeading span { color: $color-text-muted; font-size: 0.78rem; }
+.tableHeading strong { font-family: $font-serif; font-size: 1.35rem; }
+.closeTableButton { @include button-variant($color-primary, white, $color-primary-hover); padding: 0.48rem 0.65rem; font-size: 0.75rem; }
+.order { padding: 0.9rem 1rem; border-top: 1px solid $color-border; }
+.orderMeta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+.orderMeta > strong { font-size: 0.86rem; }
+.orderMeta > span { color: $color-text-light; font-size: 0.76rem; }
+.order ul { display: grid; gap: 0.4rem; list-style: none; margin: 0.7rem 0; }
+.order li { display: flex; justify-content: space-between; gap: 0.6rem; color: $color-text-muted; font-size: 0.78rem; }
+.order li strong { color: $color-text; white-space: nowrap; }
+.orderNote { margin-bottom: 0.55rem; padding: 0.5rem 0.6rem; border-radius: $radius-sm; background: $color-accent-soft; color: $color-warning; font-size: 0.75rem; }
+.addItemRow { display: flex; gap: 0.4rem; }
+.addItemRow select { min-height: 35px; padding: 0.4rem; font-size: 0.75rem; }
+.addItemRow button { height: 35px; flex-shrink: 0; color: $color-primary; }
+.orderTotal { display: flex; justify-content: space-between; margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px dashed $color-border-strong; font-size: 0.79rem; }
+.orderTotal span { color: $color-text-muted; }
+.empty { grid-column: 1 / -1; padding: 1rem; color: $color-text-light; text-align: center; font-size: 0.88rem; }
+.emptyState { display: grid; justify-items: center; gap: 0.4rem; padding: 2.5rem; border: 1px dashed $color-border-strong; border-radius: $radius-lg; color: $color-text-light; }
+.emptyState strong { color: $color-text; font-family: $font-serif; font-size: 1.15rem; }
+.emptyState span { font-size: 0.85rem; }
+.alertError, .alertSuccess { padding: 0.75rem 0.9rem; border-radius: $radius-md; font-size: 0.86rem; }
+.alertError { color: $color-danger; background: $color-danger-soft; }
+.alertSuccess { color: $color-success; background: $color-success-soft; }
+
+@media (max-width: 820px) { .tableGrid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .menuChoices { grid-template-columns: 1fr; }
+  .orderControls { grid-template-columns: 1fr; }
+  .openHeading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .newOrder { padding: 0.85rem; }
+  .menuChoice { align-items: flex-start; }
+  .quantityControl { gap: 0.15rem; }
+  .tableHeading { padding: 0.75rem; }
+  .closeTableButton { padding: 0.4rem; }
+}
