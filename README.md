@@ -19,6 +19,7 @@ O comando de seed não apaga dados existentes. A opção de reset remove os regi
 
 ## Acessos demonstrativos
 
+
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
 | Gerente | `gerente@saborlocal.com` | `123456` |
